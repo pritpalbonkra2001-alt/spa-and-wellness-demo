@@ -122,7 +122,7 @@ export const SERVICES: Service[] = [
     blurb: "Sauna, cold plunge and mineral soak.",
     description:
       "A self-guided contrast circuit — infrared sauna, cold plunge, and warm mineral soak — designed to reset circulation and mind.",
-    image: U("1610707070030-7c8d8da6e0e5"),
+    image: U("1604881991720-f91add269bed"),
   },
   {
     slug: "private-onsen",
