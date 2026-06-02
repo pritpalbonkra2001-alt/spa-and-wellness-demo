@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/sections/Hero";
+import { Marquee } from "@/components/sections/Marquee";
 import { CTABand } from "@/components/sections/CTABand";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { ServiceCard } from "@/components/sections/ServiceCard";
@@ -21,6 +22,11 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+
+      {/* Animated statement ribbon */}
+      <Marquee
+        items={["Massage", "Yoga", "Thermal Therapy", "Botanical Facials", "Stillness"]}
+      />
 
       {/* Intro */}
       <section className="container grid gap-12 py-28 md:grid-cols-2 md:items-center md:py-36">
@@ -119,6 +125,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <Marquee
+        dark
+        items={["Breathe", "Restore", "Renew", "Unwind", "Indulge"]}
+      />
 
       <CTABand />
     </>

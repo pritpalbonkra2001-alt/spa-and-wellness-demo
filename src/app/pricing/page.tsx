@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { PricingTiers } from "@/components/sections/PricingTiers";
 import { CTABand } from "@/components/sections/CTABand";
 import { Reveal } from "@/components/motion/Reveal";
+import { ParallaxImage } from "@/components/sections/ParallaxImage";
 
 export const metadata: Metadata = {
   title: "Memberships",
@@ -24,7 +25,14 @@ export default function PricingPage() {
         <PricingTiers />
       </section>
 
-      <section className="container pb-24">
+      <ParallaxImage
+        src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1600&q=80"
+        alt="The SOLACE thermal sanctuary at dusk"
+        caption="Unlimited access to the"
+        italic="sanctuary"
+      />
+
+      <section className="container py-24">
         <Reveal className="mx-auto max-w-2xl rounded-[1.5rem] border border-border bg-card/50 p-8 text-center">
           <p className="eyebrow">Not ready to commit?</p>
           <p className="mt-3 font-serif text-2xl font-light text-cocoa">

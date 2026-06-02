@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { ServiceCard } from "@/components/sections/ServiceCard";
 import { CTABand } from "@/components/sections/CTABand";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { ParallaxImage } from "@/components/sections/ParallaxImage";
 import { SERVICES, CATEGORY_LABELS } from "@/lib/constants";
 import type { ServiceCategory } from "@/lib/types";
 
@@ -27,6 +28,15 @@ export default function ServicesPage() {
         title="Every ritual, considered"
         accent={["considered"]}
         intro="Browse our full collection. Hover a card for a closer look, then tap to begin your booking."
+      />
+
+      <ParallaxImage
+        src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=80"
+        alt="A serene SOLACE treatment room"
+        caption="Every treatment, shaped"
+        italic="around you"
+        height="h-[48vh] min-h-[320px]"
+        className="mt-6"
       />
 
       <div className="container space-y-24 py-16">

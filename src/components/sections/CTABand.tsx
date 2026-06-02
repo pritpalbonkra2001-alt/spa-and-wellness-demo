@@ -26,7 +26,7 @@ export function CTABand({
         <Reveal>
           <p className="eyebrow text-cocoa/60">{eyebrow}</p>
           <h2 className="mx-auto mt-5 max-w-3xl font-serif text-5xl font-light leading-[1.02] text-cocoa md:text-6xl">
-            {title} <span className="italic">{italic}</span>
+            {title} <span className="font-display italic">{italic}</span>
           </h2>
           <p className="mx-auto mt-6 max-w-md text-cocoa/70">{body}</p>
           <div className="mt-10">

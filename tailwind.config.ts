@@ -63,6 +63,7 @@ const config: Config = {
       fontFamily: {
         serif: ["var(--font-cormorant)", "Cormorant Garamond", "serif"],
         sans: ["var(--font-jost)", "Jost", "system-ui", "sans-serif"],
+        display: ["var(--font-fraunces)", "var(--font-cormorant)", "serif"],
       },
       letterSpacing: {
         label: "0.28em",
@@ -87,11 +88,16 @@ const config: Config = {
           "0%": { backgroundPosition: "-200% 0" },
           "100%": { backgroundPosition: "200% 0" },
         },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
       },
       animation: {
         "fade-rise": "fade-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards",
         float: "float 7s ease-in-out infinite",
         shimmer: "shimmer 2.4s linear infinite",
+        marquee: "marquee 38s linear infinite",
       },
     },
   },
