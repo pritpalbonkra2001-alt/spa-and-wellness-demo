@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  SOLACE — warm palette tokens
+  Source hex → HSL:
+    ivory  #F3EEE6   warm beige #E4DACB   taupe #A89A88
+    cocoa  #5C5046   sage       #C3CDB9   clay  #D8B9A6
+*/
+@layer base {
+  :root {
+    /* raw brand tokens */
+    --ivory: 37 35% 93%;
+    --beige: 36 32% 85%;
+    --taupe: 34 16% 60%;
+    --cocoa: 27 14% 32%;
+    --sage: 90 17% 76%;
+    --clay: 23 39% 75%;
+
+    /* shadcn semantic tokens — light (ivory) context */
+    --background: 37 35% 93%;
+    --foreground: 27 18% 20%;
+
+    --card: 37 38% 96%;
+    --card-foreground: 27 18% 20%;
+
+    --popover: 37 38% 96%;
+    --popover-foreground: 27 18% 20%;
+
+    --primary: 27 14% 32%;
+    --primary-foreground: 37 35% 93%;
+
+    --secondary: 36 32% 85%;
+    --secondary-foreground: 27 18% 22%;
+
+    --muted: 36 28% 88%;
+    --muted-foreground: 30 10% 42%;
+
+    --accent: 90 17% 76%;
+    --accent-foreground: 27 18% 22%;
+
+    --destructive: 8 52% 48%;
+    --destructive-foreground: 37 35% 93%;
+
+    --border: 34 18% 80%;
+    --input: 34 18% 80%;
+    --ring: 23 39% 65%;
+
+    --radius: 0.9rem;
+  }
+
+  /* Dark context kept inside the warm palette (cocoa base, ivory ink) */
+  .dark {
+    --background: 27 14% 18%;
+    --foreground: 37 30% 90%;
+
+    --card: 27 14% 22%;
+    --card-foreground: 37 30% 90%;
+
+    --popover: 27 14% 22%;
+    --popover-foreground: 37 30% 90%;
+
+    --primary: 37 35% 90%;
+    --primary-foreground: 27 16% 20%;
+
+    --secondary: 27 12% 28%;
+    --secondary-foreground: 37 30% 90%;
+
+    --muted: 27 12% 26%;
+    --muted-foreground: 34 14% 68%;
+
+    --accent: 90 14% 60%;
+    --accent-foreground: 27 16% 18%;
+
+    --border: 27 10% 32%;
+    --input: 27 10% 32%;
+    --ring: 23 30% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "liga" 1, "calt" 1;
+  }
+  ::selection {
+    background: hsl(var(--clay) / 0.5);
+  }
+  /* Calm, slow focus ring */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Editorial display heading */
+  .display {
+    @apply font-serif font-light leading-[0.95] tracking-tight;
+  }
+  .display-italic {
+    @apply font-serif italic font-light;
+  }
+  /* Eyebrow / label text — generous tracking */
+  .eyebrow {
+    @apply font-sans text-xs uppercase tracking-label text-taupe;
+  }
+  /* Dark cocoa section */
+  .section-dark {
+    @apply bg-cocoa text-ivory;
+  }
+  /* Rounded-arch motif */
+  .arch {
+    border-radius: 50% 50% 0.75rem 0.75rem / 30% 30% 0.75rem 0.75rem;
+  }
+  .arch-full {
+    border-radius: 9999px 9999px 1rem 1rem;
+  }
+}
+
+@layer utilities {
+  /* Soft grain/vignette overlay helper */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+      circle at 50% 0%,
+      hsl(var(--clay) / 0.12),
+      transparent 60%
+    );
+  }
+  /* hide scrollbar but keep scroll (used in chat history) */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Lenis smooth-scroll baseline */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
